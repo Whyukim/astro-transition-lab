@@ -1,0 +1,27 @@
+---
+import BaseHead from '@lab/shared/widgets/BaseHead.astro';
+import Header from '@lab/shared/widgets/header/Header.astro';
+import Cover from '@lab/shared/widgets/Cover.astro';
+interface Props { title: string }
+const { title } = Astro.props;
+// Barba 이름공간 = 영역 이름(home, study, works)
+const rest = Astro.url.pathname.slice(import.meta.env.BASE_URL.length);
+const namespace = rest.split('/').filter(Boolean)[0] ?? 'home';
+---
+<html lang="ko">
+  <head>
+    <BaseHead title={`${title} · Barba 시험`} />
+  </head>
+  <body class="min-h-screen font-sans" data-barba="wrapper">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:p-2">본문으로 건너뛰기</a>
+    <Header app="Barba" />
+    <!-- Barba는 이 안만 바꿔 끼운다. head와 title은 바꾸지 않는다 -->
+    <main id="main" data-barba="container" data-barba-namespace={namespace}>
+      <slot />
+    </main>
+    <Cover />
+    <script>
+      import '../transitions/barba';
+    </script>
+  </body>
+</html>
