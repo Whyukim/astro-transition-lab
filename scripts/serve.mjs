@@ -14,6 +14,7 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 createServer(async (req, res) => {
   const url = new URL(req.url ?? '/', 'http://x');
   const path = decodeURIComponent(url.pathname);
+  if (process.env.LOG) console.log(`HIT ${path} ${req.headers['sec-purpose'] ?? req.headers['purpose'] ?? ''} ${req.headers['x-requested-with'] ?? ''}`);
   if (!path.startsWith(PREFIX)) return send(res, 404, 'not found');
   const rel = normalize(path.slice(PREFIX.length) || '/');
   if (rel.includes('..')) return send(res, 400, 'bad');

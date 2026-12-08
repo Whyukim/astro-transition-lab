@@ -5,6 +5,10 @@ import { chooseKind, enter, leave, type Kind } from '@lab/shared/shared/transiti
 import { announcePage } from '@lab/shared/shared/transitions/a11y';
 import { mountPageEffects, unmountPageEffects } from '@lab/shared/shared/lib/page-effects';
 
+// @barba/core 2.10.3은 package.json의 types 경로(dist/core/src/typings)가 없어 타입이 any가 된다. 쓰는 만큼만 적는다
+interface PageData { container: HTMLElement; html: string; url: { href?: string } }
+interface Data { current: PageData; next: PageData; trigger: HTMLElement | 'barba' | 'back' | 'forward' }
+
 const base = import.meta.env.BASE_URL;
 let kind: Kind = 'none';
 
@@ -17,12 +21,12 @@ barba.init({
   transitions: [
     {
       name: 'lab',
-      async leave(data) {
+      async leave(data: Data) {
         const trigger = data.trigger instanceof Element ? data.trigger : null;
-        kind = chooseKind({ from: data.current.url.href, to: data.next.url.href!, base, trigger });
+        kind = chooseKind({ from: data.current.url.href ?? location.href, to: data.next.url.href ?? location.href, base, trigger });
         await leave(kind, data.current.container, trigger);
       },
-      async enter(data) {
+      async enter(data: Data) {
         // 기본 모드에서 Barba는 enter가 끝날 때까지 옛 container를 DOM에 남겨 둔다.
         // 그러면 새 container가 아래로 밀려 스크롤·Flip 위치가 틀어지므로, 이미 가린 옛 container를 먼저 뺀다.
         data.current.container.remove();
@@ -37,12 +41,12 @@ barba.init({
   ],
 });
 
-barba.hooks.leave((data) => {
-  if (data) scrollMemory.set(data.current.url.href, scrollY);
+barba.hooks.leave((data?: Data) => {
+  if (data) scrollMemory.set(data.current.url.href ?? '', scrollY);
 });
 barba.hooks.afterLeave(() => unmountPageEffects()); // 옛 페이지 연출 정리
 
-barba.hooks.beforeEnter((data) => {
+barba.hooks.beforeEnter((data?: Data) => {
   if (!data) return;
   // head를 바꾸지 않으니 제목만 새 HTML에서 꺼내 바꾼다
   const title = new DOMParser().parseFromString(data.next.html, 'text/html').title;
@@ -61,7 +65,7 @@ function rerunScripts(container: HTMLElement) {
   });
 }
 
-barba.hooks.after((data) => {
+barba.hooks.after((data?: Data) => {
   if (!data) return;
   mountPageEffects(data.next.container); // 새 페이지 연출 붙이기
   announcePage(data.next.container); // 화면 낭독기 알림 + h1로 포커스

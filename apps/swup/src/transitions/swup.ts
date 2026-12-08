@@ -26,7 +26,8 @@ function setup(swup: Swup) {
   swup.hooks.before('content:replace', () => unmountPageEffects()); // 옛 페이지 연출 정리
   swup.hooks.replace('animation:in:await', () => enter(kind, container()));
   swup.hooks.on('page:view', () => mountPageEffects(container()!)); // 새 페이지 연출 붙이기
-  swup.hooks.before('content:announce', (visit) => {
+  // content:announce는 a11y 플러그인이 만드는 훅이라 swup 타입에 없다
+  (swup.hooks.before as unknown as (name: string, fn: (visit: { a11y: { announce?: string } }) => void) => void)('content:announce', (visit) => {
     const h1 = container()?.querySelector('h1')?.textContent?.trim();
     visit.a11y.announce = `${h1 ?? document.title} 페이지로 이동했습니다`;
   });

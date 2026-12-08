@@ -1,0 +1,66 @@
+---
+import BaseHead from '@lab/shared/widgets/BaseHead.astro';
+
+const base = import.meta.env.BASE_URL;
+const apps = [
+  { slug: 'swup', name: 'Swup', note: '@swup/astro 통합 + GSAP' },
+  { slug: 'barba', name: 'Barba', note: '@barba/core + GSAP' },
+  { slug: 'clientrouter', name: 'ClientRouter', note: 'Astro 내장 + GSAP (View Transition API를 지우는 비공식 방법)' },
+];
+// 자세한 숫자와 근거는 레포의 결과.md
+const rows = [
+  ['새 페이지의 React 섬이 살아나는가', '그대로 됨', '보완 필요(스크립트 다시 실행, 정리 이벤트)', '그대로 됨'],
+  ['View Transition API 없이', '됨(기본이 끔)', '됨(쓰지 않음)', '공식 방법 없음. 꼼수로만'],
+  ['뒤로 가기 스크롤', '설정 하나를 인스턴스에서 켜야 함', '직접 구현', '그대로 됨'],
+  ['화면 낭독기 알림·포커스', 'a11y 플러그인(body로 포커스)', '직접 구현(h1로 포커스)', '내장 알림(포커스 이동 없음)'],
+  ['meta 태그 CSP', '통과', '통과', '통과'],
+  ['Astro 내장 CSP(엄격)', '코드 상자 style만 막힘', '코드 상자 style만 막힘', '코드 상자 + 라우터 style 막힘'],
+  ['전환 관련 JS(gzip, 글 페이지)', '15.8KB', '11.6KB', '4.4KB'],
+  ['연결 코드 줄 수', '26', '52 (+공통 a11y 23)', '20 (+꼼수 1)'],
+];
+---
+<html lang="ko">
+  <head>
+    <BaseHead title="Astro 페이지 전환 시험" />
+  </head>
+  <body class="min-h-screen font-sans">
+    <main class="mx-auto max-w-4xl px-5 py-12">
+      <h1 class="text-3xl font-bold">Astro 페이지 전환 시험</h1>
+      <p class="mt-3 opacity-80">
+        같은 화면과 같은 GSAP 연출을 세 가지 "끼우기" 방식으로 만들어 비교합니다. 영역 사이는 막이 덮었다 걷히고, 공부 목록에서 글로 갈 때는 카드 제목이 글 제목 자리로 이어집니다.
+      </p>
+      <ul class="mt-8 grid gap-4 sm:grid-cols-3">
+        {apps.map((a) => (
+          <li>
+            <a href={`${base}${a.slug}/`} class="block h-full rounded-xl border border-current/15 p-5 hover:border-current/40">
+              <span class="text-xl font-semibold">{a.name}</span>
+              <span class="mt-2 block text-sm opacity-70">{a.note}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <h2 class="mt-12 text-xl font-semibold">결과 요약</h2>
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full min-w-[640px] border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-current/20 text-left">
+              <th class="py-2 pr-3">항목</th>
+              {apps.map((a) => <th class="py-2 pr-3">{a.name}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(([k, ...v]) => (
+              <tr class="border-b border-current/10 align-top">
+                <th class="py-2 pr-3 text-left font-medium">{k}</th>
+                {v.map((c) => <td class="py-2 pr-3">{c}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-6 text-sm opacity-70">
+        자세한 숫자, 측정 방법, 확인하지 못한 것은 <a class="underline" href="https://github.com/Whyukim/astro-transition-lab">레포</a>의 결과.md에 있습니다.
+      </p>
+    </main>
+  </body>
+</html>

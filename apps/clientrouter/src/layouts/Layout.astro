@@ -6,7 +6,8 @@ import Cover from '@lab/shared/widgets/Cover.astro';
 import { NO_VT_SCRIPT } from '../transitions/no-view-transition.mjs';
 interface Props { title: string }
 const { title } = Astro.props;
-const hack = import.meta.env.CR_VT !== 'native' && process.env.CR_VT !== 'native';
+// 빌드할 때 CR_VT=native 면 꼼수를 넣지 않는다(비교용)
+const hack = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.CR_VT !== 'native';
 ---
 <html lang="ko" transition:animate="none">
   <head>

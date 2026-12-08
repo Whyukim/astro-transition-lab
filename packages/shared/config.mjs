@@ -28,7 +28,8 @@ export function defineLabConfig({ app, integrations = [], prefetch, inlineScript
     site: 'https://whyukim.github.io',
     base: app ? `/${REPO}/${app}/` : `/${REPO}/`,
     trailingSlash: 'always',
-    prefetch: prefetch ?? { prefetchAll: true, defaultStrategy: 'hover' },
+    // PREFETCH=off 는 미리 받기 겹침 시험용(라이브러리 자체 미리 받기만 남김)
+    prefetch: process.env.PREFETCH === 'off' ? false : (prefetch ?? { prefetchAll: true, defaultStrategy: 'hover' }),
     // Expressive Code는 다른 통합보다 앞에 둔다(공식 안내)
     integrations: [expressiveCode({ themes: ['github-light', 'github-dark'] }), react(), ...integrations],
     security: cspMode.startsWith('astro')

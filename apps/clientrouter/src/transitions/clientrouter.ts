@@ -2,12 +2,14 @@
 import { chooseKind, enter, leave, type Kind } from '@lab/shared/shared/transitions';
 import { mountPageEffects, unmountPageEffects } from '@lab/shared/shared/lib/page-effects';
 import { $theme, applyTheme } from '@lab/shared/shared/preferences';
+import type { TransitionBeforePreparationEvent } from 'astro:transitions/client';
 
 const base = import.meta.env.BASE_URL;
 const main = () => document.querySelector('#main');
 let kind: Kind = 'none';
 
-document.addEventListener('astro:before-preparation', (e) => {
+document.addEventListener('astro:before-preparation', (ev) => {
+  const e = ev as TransitionBeforePreparationEvent;
   kind = chooseKind({ from: e.from, to: e.to, base, trigger: e.sourceElement });
   const trigger = e.sourceElement;
   const load = e.loader;
