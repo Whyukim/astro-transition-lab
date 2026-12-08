@@ -13,5 +13,8 @@ for mode in $modes; do
     meta)  (cd apps/$app && pnpm build >/dev/null) && node scripts/csp-meta.mjs $app ;;
   esac || { echo "빌드 실패"; continue; }
   node scripts/assemble.mjs >/dev/null 2>&1
-  node tests/lab.mjs $app $mode | grep -E "FAIL|실패|모두"
+  for br in ${BROWSERS:-chromium}; do
+    echo "--- $br"
+    BROWSER=$br node tests/lab.mjs $app $mode | grep -E "FAIL|실패|모두" | cut -c1-400
+  done
 done

@@ -28,6 +28,14 @@ async function newPage(opts = {}) {
   });
   page.on('pageerror', (e) => results.errors.push(String(e).slice(0, 300)));
   await page.addInitScript(() => {
+    // View Transition API가 실제로 불리는지 센다
+    const orig = Document.prototype.startViewTransition;
+    if (orig) {
+      Document.prototype.startViewTransition = function (...args) {
+        window.__vtCalls = (window.__vtCalls ?? 0) + 1;
+        return orig.apply(this, args);
+      };
+    }
     document.addEventListener('securitypolicyviolation', (e) => {
       ((window).__cspViolations ??= []).push(`${e.violatedDirective} ${e.blockedURI || ''} ${e.sample || ''}`.trim());
     });
@@ -48,6 +56,7 @@ const lab = (page) => page.evaluate(() => {
     revealPlays: l.effects?.revealPlays ?? 0,
     triggers: l.effects?.activeTriggers?.() ?? -1,
     marker: window.__marker === 1,
+    vtCalls: window.__vtCalls ?? 0,
   };
 });
 
@@ -152,6 +161,8 @@ async function ready(page) {
   const dark = await page.evaluate(() => document.documentElement.classList.contains('dark'));
   check('테마: 페이지를 옮겨도 다크 유지', dark);
 
+  results.vtCalls = s.vtCalls;
+  check('View Transition API 호출 0번', s.vtCalls === 0, { vtCalls: s.vtCalls });
   results.csp.push(...(await cspOf(page)));
   await ctx.close();
 }
@@ -210,6 +221,17 @@ async function ready(page) {
   await settle(page);
   check('미리 받기: 같은 주소 요청 수(올림+누름)', true, { afterHover, total: hits.length, hits });
   results.prefetch = { afterHover, total: hits.length, hits };
+  await ctx.close();
+}
+
+// ───────────────────────── 4. 글 페이지를 바로 열 때(코드 상자가 첫 HTML에 있음)
+{
+  const { ctx, page } = await newPage();
+  await page.goto(url('study/event-loop/'));
+  await ready(page);
+  const v = await cspOf(page);
+  results.cspDirect = [...new Set(v)];
+  results.csp.push(...v);
   await ctx.close();
 }
 

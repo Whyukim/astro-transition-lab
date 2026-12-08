@@ -13,6 +13,9 @@ function setup(swup: Swup) {
   // @swup/astro 설정 항목에 없어서 인스턴스에 직접 건다.
   swup.options.animateHistoryBrowsing = true;
   history.scrollRestoration = 'manual';
+  // 페이지 사이 이동 때 맨 위로 "부드럽게" 굴러가는 기본값을 끈다(막이 걷힐 때 굴러가는 게 보였다)
+  const scroll = swup.findPlugin('SwupScrollPlugin') as { options: { animateScroll: Record<string, boolean> } } | undefined;
+  if (scroll) scroll.options.animateScroll = { ...scroll.options.animateScroll, betweenPages: false };
 
   swup.hooks.on('visit:start', (visit) => {
     kind = chooseKind({ from: visit.from.url, to: visit.to.url, base, trigger: visit.trigger.el });
