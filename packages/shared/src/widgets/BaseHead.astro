@@ -1,0 +1,13 @@
+---
+import '../shared/styles/global.css';
+import { THEME_SCRIPT } from '../shared/head/theme-script.mjs';
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content="Astro 페이지 전환 라이브러리 시험" />
+<link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
+<!-- 화면이 그려지기 전에 다크 테마를 붙여 깜빡임을 막는다 -->
+<script is:inline set:html={THEME_SCRIPT} />

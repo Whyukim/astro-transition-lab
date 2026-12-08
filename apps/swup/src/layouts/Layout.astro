@@ -1,0 +1,24 @@
+---
+import BaseHead from '@lab/shared/widgets/BaseHead.astro';
+import Header from '@lab/shared/widgets/header/Header.astro';
+import Cover from '@lab/shared/widgets/Cover.astro';
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<html lang="ko">
+  <head>
+    <BaseHead title={`${title} · Swup 시험`} />
+  </head>
+  <body class="min-h-screen font-sans">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:p-2">본문으로 건너뛰기</a>
+    <Header app="Swup" />
+    <!-- Swup은 이 안만 바꿔 끼운다. 머리글과 막은 그대로 남는다 -->
+    <main id="main">
+      <slot />
+    </main>
+    <Cover />
+    <script>
+      import '../transitions/swup';
+    </script>
+  </body>
+</html>

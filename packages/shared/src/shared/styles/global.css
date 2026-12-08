@@ -1,0 +1,33 @@
+@import 'tailwindcss';
+/* 공통 패키지 안의 클래스도 찾게 한다(이 파일 기준 경로) */
+@source '../../';
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-paper: #fbfaf7;
+  --color-ink: #1d1d1f;
+  --color-accent: #3b5bdb;
+  --font-sans: system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+html.dark {
+  background: #111214;
+  color: #e9e9ec;
+}
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+/* 덮고 걷기 막. 처음엔 화면 밖(아래)에 숨어 있다 */
+#transition-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--color-accent);
+  transform: translateY(100%);
+  pointer-events: none;
+}

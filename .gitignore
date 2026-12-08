@@ -1,0 +1,24 @@
+# 개인 설정 (커밋하지 않음)
+CLAUDE.local.md
+*.local.md
+.claude/settings.local.json
+
+# 빌드·의존성
+node_modules/
+dist/
+.astro/
+
+# 환경 변수
+.env*
+
+# 측정·테스트 결과
+.lighthouseci/
+test-results/
+playwright-report/
+
+# OS
+.DS_Store
+
+# 모은 배포 폴더·측정 결과
+_site/
+measurements/

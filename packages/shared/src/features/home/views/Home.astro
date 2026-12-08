@@ -1,0 +1,19 @@
+---
+const base = import.meta.env.BASE_URL;
+---
+<section class="mx-auto flex min-h-[70vh] max-w-4xl flex-col justify-center gap-10 px-5 py-16">
+  <div>
+    <h1 class="text-4xl font-bold md:text-5xl">공부하고 만든 것을 모아 둔 곳</h1>
+    <p class="mt-4 text-lg opacity-80">전환 시험용 메인 화면입니다. 아래 입구 둘 중 하나로 들어가 보세요.</p>
+  </div>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <a href={`${base}study/`} class="block rounded-2xl border border-current/15 p-8 hover:border-current/40">
+      <span class="text-2xl font-semibold">공부</span>
+      <span class="mt-2 block opacity-70">정리한 글 목록 (목록 → 글은 제목이 이어지는 전환)</span>
+    </a>
+    <a href={`${base}works/`} class="block rounded-2xl border border-current/15 p-8 hover:border-current/40">
+      <span class="text-2xl font-semibold">작업물</span>
+      <span class="mt-2 block opacity-70">다른 영역 (영역이 바뀌면 덮고 걷기)</span>
+    </a>
+  </div>
+</section>

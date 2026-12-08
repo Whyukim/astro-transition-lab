@@ -1,0 +1,20 @@
+---
+import { posts } from '../data/posts';
+const base = import.meta.env.BASE_URL;
+---
+<section class="mx-auto max-w-4xl px-5 py-12">
+  <div data-flip-dim>
+    <h1 class="text-3xl font-bold">공부</h1>
+    <p class="mt-2 opacity-70">카드를 누르면 제목이 글 페이지의 제목 자리로 이어집니다.</p>
+  </div>
+  <ul class="mt-8 grid gap-4 md:grid-cols-3">
+    {posts.map((p) => (
+      <li data-flip-dim>
+        <a href={`${base}study/${p.slug}/`} data-flip-card class="block h-full rounded-xl border border-current/15 p-5 hover:border-current/40">
+          <h2 data-flip-id={`title-${p.slug}`} class="origin-top-left text-lg font-semibold">{p.title}</h2>
+          <p class="mt-2 text-sm opacity-70">{p.summary}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

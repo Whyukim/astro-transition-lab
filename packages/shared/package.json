@@ -1,0 +1,21 @@
+{
+  "name": "@lab/shared",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./config": "./config.mjs",
+    "./*": "./src/*"
+  },
+  "dependencies": {
+    "@astrojs/react": "7.1.9",
+    "@nanostores/react": "2.0.1",
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "7.4.14",
+    "astro-expressive-code": "0.44.4",
+    "gsap": "3.15.1",
+    "nanostores": "1.5.5",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

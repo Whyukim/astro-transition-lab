@@ -1,0 +1,23 @@
+---
+const items = [
+  { title: '날씨 대시보드', kind: '개인 프로젝트', text: '공개 날씨 API로 만든 반응형 대시보드. 차트와 캐시 전략을 정리했다.' },
+  { title: '스크롤 실험 모음', kind: '애니메이션 실험', text: 'ScrollTrigger로 만든 작은 연출 여섯 개. 움직임 줄이기 설정을 지킨다.' },
+  { title: '할 일 앱', kind: '개인 프로젝트', text: '오프라인에서도 쓰는 할 일 앱. 로컬 저장과 동기화 충돌 처리를 다뤘다.' },
+  { title: '3D 갤러리 시안', kind: '애니메이션 실험', text: 'three.js로 만든 작은 전시실. 모바일에서 품질을 낮추는 방법을 시험했다.' },
+  { title: '글꼴 비교 도구', kind: '개인 프로젝트', text: '한글 웹 글꼴을 같은 문장으로 나란히 보는 도구.' },
+  { title: '페이지 전환 시험', kind: '애니메이션 실험', text: '지금 보고 있는 이 시험 페이지.' },
+];
+---
+<section class="mx-auto max-w-4xl px-5 py-12">
+  <h1 class="text-3xl font-bold">작업물</h1>
+  <p class="mt-2 opacity-70">공부와 다른 영역입니다. 공부에서 오면 막이 덮였다가 걷힙니다. 카드는 스크롤하면 나타납니다(움직임 켜기일 때).</p>
+  <ul class="mt-8 grid gap-6 sm:grid-cols-2">
+    {items.map((it) => (
+      <li data-reveal class="flex min-h-56 flex-col justify-end rounded-2xl bg-current/5 p-6">
+        <span class="text-xs uppercase tracking-wide opacity-60">{it.kind}</span>
+        <h2 class="mt-1 text-xl font-semibold">{it.title}</h2>
+        <p class="mt-2 opacity-80">{it.text}</p>
+      </li>
+    ))}
+  </ul>
+</section>

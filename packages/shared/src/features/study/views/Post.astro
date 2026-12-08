@@ -1,0 +1,26 @@
+---
+import { Code } from 'astro-expressive-code/components';
+import type { Post } from '../data/posts';
+import ReadingProgress from '../ReadingProgress';
+interface Props { post: Post }
+const { post } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<ReadingProgress client:idle />
+<article class="mx-auto max-w-2xl px-5 py-12">
+  <a href={`${base}study/`} data-flip-dim class="text-sm opacity-70 hover:underline">← 공부 목록</a>
+  <h1 data-flip-id={`title-${post.slug}`} class="mt-4 origin-top-left text-3xl font-bold md:text-4xl">{post.title}</h1>
+  <div data-flip-dim>
+    <p class="mt-2 text-sm opacity-60"><time datetime={post.date}>{post.date}</time></p>
+    <p class="mt-6 text-lg opacity-80">{post.summary}</p>
+    <div class="mt-8">
+      <Code code={post.code.text} lang={post.code.lang} />
+    </div>
+    {post.sections.map((s) => (
+      <section data-reveal class="mt-12">
+        <h2 class="text-xl font-semibold">{s.heading}</h2>
+        {s.body.map((para) => <p class="mt-4 leading-8">{para}</p>)}
+      </section>
+    ))}
+  </div>
+</article>
